@@ -25,10 +25,9 @@ library(effsize) # (Optional)
 # ----- SAMPLE: A two-way repeated measures ANOVA with ART (sAB model) ----- #
 dat = read.csv("twoway_sample.csv", header=T)
 
-condition   = rep(c("condA","condA","condA","condA","condB","condB","condB","condB"), 10)
-session     = rep(c("session1","session2","session3","session4"), 20)
-f_condition = factor(condition)
-f_session   = factor(session)
+# The factors must be columns of dat because art.con() and artlm.con() look them up there.
+dat$f_condition = factor(dat$Condition)
+dat$f_session   = factor(dat$Session)
 
 # ----- ANOVA ----- #
 m       = art(dependent_val ~ f_condition * f_session + (1|Participant) + (1|Participant : f_condition) + (1|Participant : f_session), data=dat)
@@ -57,8 +56,9 @@ session_contrasts_art   = summary(pairs(emmeans(m_session, ~ f_session)))
 session_contrasts_art$d = session_contrasts_art$estimate / sigmaHat(m_session)
 
 # effsize: condition * session
-m_condition_session = artlm(m, "f_condition:f_session")
-condition_session_contrasts_art   = summary(pairs(emmeans(m_condition_session, ~ f_condition:f_session)))
+# Comparisons between combinations of two factors require ART-C (Elkin et al., 2021).
+m_condition_session = artlm.con(m, "f_condition:f_session")
+condition_session_contrasts_art   = summary(art.con(m, "f_condition:f_session"))
 condition_session_contrasts_art$d = condition_session_contrasts_art$estimate / sigmaHat(m_condition_session)
 
 

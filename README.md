@@ -17,6 +17,7 @@ two-wayは，sABデザイン (被験者内2要因) を使用しています。
 
 # Environment
 - R                4.0.2 or later
+- ARTool           0.11.2 or later
 
 
 # Installation
@@ -46,6 +47,8 @@ install.packages("effsize") # Optional
 # Description
 - データはRファイルと同じ階層から読み込まれます。
     - 任意のデータに変更する場合は、`read.csv`を適宜書き換えてください。
+    - データは、1行に1つの測定値を書く形式 (ロング形式) です。
+    - one-wayは、参加者ごとに、条件が同じ順番で並んだデータを使ってください。
 - 解析結果はResultフォルダにテキストファイルで出力されます。
     - フォルダは自動で生成されます。
     - ファイルは上書き保存されます。
@@ -60,12 +63,15 @@ install.packages("effsize") # Optional
         - ANOVA_twoway.txt: ANOVA table
         - ANOVA_posthoc_twoway_condition.txt: 要因1に対する多重比較
         - ANOVA_posthoc_twoway_session.txt: 要因2に対する多重比較
-        - ANOVA_posthoc_twoway_condition_session.txt: 要因1と2の交互作用
+        - ANOVA_posthoc_twoway_condition_session.txt: 要因1と2の組み合わせの多重比較 (ART-C)
 - 出力結果の自由度に注意し、解析結果の妥当性を検討してください。
+- 3水準以上の要因では、球面性を仮定しています。
 
 
 # References
 - Wobbrock, J. O., Findlater, L., Gergle, D., & Higgins, J. J. (2011). The aligned rank transform for nonparametric factorial analyses using only ANOVA procedures. In Proceedings of the SIGCHI Conference on Human Factors in Computing Systems, 143-146.
+
+- Elkin, L. A., Kay, M., Higgins, J. J., & Wobbrock, J. O. (2021). An aligned rank transform procedure for multifactor contrast tests. In Proceedings of the ACM Symposium on User Interface Software and Technology (UIST '21). https://doi.org/10.1145/3472749.3474784
 
 - https://rcompanion.org/handbook/F_16.html
 
@@ -82,6 +88,9 @@ install.packages("effsize") # Optional
     - two-way ANOVA with ARTの混合モデルデザインのプログラムの問題を修正。
 - 1.2: 2021/12/28
     - Cliff's deltaの読み込み部分を修正
+- 1.3: 2026/12/29
+    - two-wayの組み合わせの多重比較をART-Cに修正。
+    - two-wayの条件名をCSVの列から読み込むように変更。
 
 
 # Author
